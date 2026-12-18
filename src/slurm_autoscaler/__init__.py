@@ -16,7 +16,7 @@ from requests.exceptions import RequestException
 from .gitlab import GitLabClient, GITLAB_TOKEN_PREFIXES
 from .tfe import TFEClient
 
-POOL_VAR = environ.get("AUTOSCALER_POOL_VAR", "pool")
+POOL_VAR = environ.get("TFE_POOL_VAR", "pool")
 LOG_LEVEL = environ.get("AUTOSCALE_TFE_LOG_LEVEL", "INFO")
 
 logging.basicConfig(
@@ -187,19 +187,19 @@ def resume_fail(hostlist=sys.argv[-1]):
 def create_client():
     """Return the cloud client object configured through the environment.
 
-    Both backends are configured through AUTOSCALER_TOKEN and
-    AUTOSCALER_WORKSPACE, the workspace being the Terraform Cloud workspace
+    Both backends are configured through TFE_TOKEN and
+    TFE_WORKSPACE, the workspace being the Terraform Cloud workspace
     name or the GitLab project id. The backend is picked from the prefix of
     the token.
     """
-    for var in ("AUTOSCALER_TOKEN", "AUTOSCALER_WORKSPACE"):
+    for var in ("TFE_TOKEN", "TFE_WORKSPACE"):
         if var not in environ:
             raise AutoscaleException(
                 f"{sys.argv[0]} requires environment variable {var}"
             )
 
-    token = environ["AUTOSCALER_TOKEN"]
-    workspace = environ["AUTOSCALER_WORKSPACE"]
+    token = environ["TFE_TOKEN"]
+    workspace = environ["TFE_WORKSPACE"]
 
     if token.startswith(GITLAB_TOKEN_PREFIXES):
         return GitLabClient(token=token, workspace=workspace)

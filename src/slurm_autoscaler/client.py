@@ -23,18 +23,18 @@ def normalize_url(url):
 
 
 # The proxy is a property of the deployment, not of the backend, so a single
-# AUTOSCALER_PROXY_URL is shared by every client.
-PROXY_URL = normalize_url(environ.get("AUTOSCALER_PROXY_URL"))
+# TFE_PROXY_URL is shared by every client.
+PROXY_URL = normalize_url(environ.get("TFE_PROXY_URL"))
 
 
 def resolve_api_url(default):
     """Return the url of a backend API.
 
-    AUTOSCALER_API_URL redirects whichever backend is in use, which keeps a
+    TFE_API_URL redirects whichever backend is in use, which keeps a
     single deployment pointing at one endpoint, while defaulting to the public
     API of the backend when it is unset.
     """
-    return normalize_url(environ.get("AUTOSCALER_API_URL", default))
+    return normalize_url(environ.get("TFE_API_URL", default))
 
 
 class CloudClient:
